@@ -1,0 +1,17 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: maven }
+      - name: Rozpakuj MineStar-src.zip
+        run: unzip -q -o MineStar-src.zip
+      - name: Zbuduj wszystkie pluginy
+        run: mvn -B clean package -f MineStar/pom.xml
+      - name: Zbierz jary
+        run: mkdir -p jars && cp MineStar/*/target/MineStar*.jar jars/ && ls -la jars
+      - uses: actions/upload-artifact@v4
+        with: { name: MineStar-jars, path: jars/*.jar }
