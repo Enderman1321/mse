@@ -1,0 +1,32 @@
+MINESTAR - jak zrobic jary przez GitHub (3 pliki w tym folderze)
+
+W FOLDERZE:
+  MineStar-src.zip  - wszystkie 10 pluginow (NIE ROZPAKOWUJ)
+  build.yml         - przepis dla GitHuba: sam rozpakuje zip i zbuduje jary
+  INSTRUKCJA.txt    - ten plik
+
+KROK 1 - repo
+  github.com -> New repository -> nazwa np. minestar -> Create repository
+  (albo uzyj starego repo)
+
+KROK 2 - wgraj zip
+  W repo: Add file -> Upload files -> przeciagnij TYLKO MineStar-src.zip
+  -> Commit changes.   (w repo ma byc tylko jeden plik .zip)
+
+KROK 3 - wgraj przepis
+  Add file -> Create new file
+  W polu nazwy wpisz:  .github/workflows/build.yml
+  Otworz build.yml z tego folderu w Notatniku, skopiuj CALA tresc, wklej w pole.
+  Commit changes.
+  (Stare repo: edytuj istniejacy .github/workflows/main.yml i podmien tresc.)
+
+KROK 4 - pobierz jary
+  Zakladka Actions -> najnowszy przebieg "build" -> po ok. 3 min zielony
+  -> na dole Artifacts -> MineStar-jars -> pobierz.
+  W srodku sa jary: MineStarCore, MineStarEssentials, MineStarSkyPvP, MineStarMap,
+  MineStarAC, MineStarGuard, MineStarClans, MineStarCrates, MineStarCoinflip,
+  MineStarUpgrades. Wrzuc wszystkie do plugins/ serwera Paper 1.21.4 (Java 21).
+
+PRZEBIEG CZERWONY?
+  Kliknij w niego -> krok "Zbuduj wszystkie pluginy" -> skopiuj linijki [ERROR]
+  i wklej je Claude'owi. Kod nie byl jeszcze kompilowany, wiec moga byc drobne bledy.
